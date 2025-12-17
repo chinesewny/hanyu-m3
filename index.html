@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิชาภาษาจีน 6 ชั้นมัธยมศึกษาปีที่ 3</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for UI -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --primary: #4A90E2;       /* สีหลัก (ฟ้าสดใส) */
+            --primary-dark: #357ABD;
+            --secondary: #50E3C2;     /* สีรอง (เขียวมิ้นท์) */
+            --accent: #FF6B6B;        /* สีเน้น (ชมพูอมแดง) */
+            --bg-color: #F0F4F8;      /* สีพื้นหลัง */
+            --card-bg: #FFFFFF;
+            --text-main: #2D3748;
+            --text-light: #718096;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Kanit', 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 { margin: 0; font-size: 1.8rem; font-weight: 600; }
+        header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.9; }
+
+        /* --- Navigation --- */
+        .nav-container {
+            background: white;
+            display: flex;
+            justify-content: center;
+            padding: 0.5rem;
+            box-shadow: var(--shadow);
+            overflow-x: auto; /* รองรับมือถือ */
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            margin: 0 5px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 1rem;
+            color: var(--text-light);
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background-color: #E2E8F0;
+            color: var(--text-main);
+        }
+
+        /* --- Main Content --- */
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-section {
+            display: none; /* ซ่อนทุกหน้าก่อน */
+            animation: fadeIn 0.5s ease;
+        }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2.section-title {
+            color: var(--primary);
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        /* --- Vocabulary Grid --- */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .vocab-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .vocab-card:hover { transform: translateY(-5px); }
+
+        .cn-large { font-size: 2.2rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; display: block;}
+        .pinyin { font-size: 1rem; color: #718096; font-style: italic; margin-bottom: 5px; display: block;}
+        .meaning { font-size: 1.1rem; color: #2D3748; font-weight: 500; display: block;}
+        
+        .sound-btn {
+            background: #EDF2F7;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            cursor: pointer;
+            color: var(--primary);
+            transition: background 0.2s;
+        }
+        .sound-btn:hover { background: var(--primary); color: white; }
+
+        /* --- Dialogue Section --- */
+        .dialogue-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .dialogue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #F0F4F8;
+            padding-bottom: 15px;
+        }
+
+        .chat-bubble {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .chat-bubble.left { flex-direction: row; }
+        .chat-bubble.right { flex-direction: row-reverse; }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: #E2E8F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #718096;
+            flex-shrink: 0;
+        }
+        .chat-bubble.left .avatar { background: #FED7D7; color: #C53030; } /* A - Red tone */
+        .chat-bubble.right .avatar { background: #C6F6D5; color: #276749; } /* B - Green tone */
+
+        .message {
+            background: #F7FAFC;
+            padding: 15px 20px;
+            border-radius: 18px;
+            position: relative;
+            max-width: 80%;
+        }
+        .chat-bubble.left .message { border-top-left-radius: 4px; background: #FFF5F5; }
+        .chat-bubble.right .message { border-top-right-radius: 4px; background: #F0FFF4; text-align: right; }
+
+        .msg-cn { font-size: 1.2rem; font-weight: 600; color: #2D3748; display: block; margin-bottom: 4px; }
+        .msg-pinyin { font-size: 0.9rem; color: #718096; display: block; margin-bottom: 4px; }
+        .msg-th { font-size: 1rem; color: #4A5568; }
+
+        .play-all-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        .play-all-btn:hover { background: var(--primary-dark); }
+
+        /* --- Quiz Section --- */
+        .quiz-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .q-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 15px; color: #2D3748; }
+        
+        .q-options label {
+            display: block;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: #F7FAFC;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .q-options label:hover { background: #EDF2F7; }
+        .q-options input[type="radio"]:checked + span { color: var(--primary); font-weight: bold; }
+        .q-options label:has(input:checked) {
+            border-color: var(--primary);
+            background: #EBF8FF;
+        }
+
+        /* --- Submission Form --- */
+        .submission-box {
+            background: #EBF8FF;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 1px solid #BEE3F8;
+            display: none; /* Hidden initially */
+        }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: var(--secondary);
+            color: #0d5f4c;
+            font-weight: bold;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        .btn-submit:hover { filter: brightness(0.95); }
+
+        .btn-check {
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        .btn-check:hover { transform: translateY(-2px); }
+
+        /* --- Footer --- */
+        footer {
+            background: #2C3E50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            border-top: 5px solid var(--secondary);
+        }
+        footer h4 { margin: 0 0 10px 0; font-size: 1.2rem; font-weight: 500; }
+        footer p { margin: 0; font-size: 0.95rem; opacity: 0.8; font-family: 'Kanit', sans-serif; }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .nav-btn span { display: none; } /* Hide text on small screens, show icon only */
+            .nav-btn { padding: 0.8rem; }
+            .vocab-grid { grid-template-columns: 1fr 1fr; }
+            .chat-bubble { gap: 10px; }
+            .message { max-width: 90%; padding: 10px; }
+            .avatar { width: 40px; height: 40px; font-size: 0.8rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🇨🇳 วิชาภาษาจีน 6 ชั้นมัธยมศึกษาปีที่ 3</h1>
+    <p>สื่อการเรียนรู้ บทที่ 1-3 </p>
+</header>
+
+<div class="nav-container">
+    <button class="nav-btn active" onclick="showPage('lesson6')">
+        <i data-lucide="shirt"></i> <span>บทที่ 6</span>
+    </button>
+    <button class="nav-btn" onclick="showPage('lesson7')">
+        <i data-lucide="gift"></i> <span>บทที่ 7</span>
+    </button>
+    <button class="nav-btn" onclick="showPage('lesson8')">
+        <i data-lucide="cloud-snow"></i> <span>บทที่ 8</span>
+    </button>
+    <button class="nav-btn" onclick="showPage('quiz')">
+        <i data-lucide="pen-tool"></i> <span>แบบทดสอบ</span>
+    </button>
+</div>
+
+<main>
+    <!-- === LESSON 6 === -->
+    <div id="lesson6" class="page-section active">
+        <h2 class="section-title">บทที่ 6: 我能自己穿 (ฉันใส่เองได้)</h2>
+        
+        <!-- Vocab -->
+        <h3>คำศัพท์น่ารู้ (生词)</h3>
+        <div class="vocab-grid" id="vocab-l6">
+            <!-- JS will populate this -->
+        </div>
+
+        <!-- Dialogue -->
+        <h3>บทสนทนา (会话)</h3>
+        <div class="dialogue-box">
+            <div class="dialogue-header">
+                <span><strong>สถานการณ์:</strong> แม่กำลังจะช่วยลูกแต่งตัว</span>
+                <button class="play-all-btn" onclick="playDialogue('dialogue-l6')">
+                    <i data-lucide="volume-2" width="18"></i> ฟังบทสนทนา
+                </button>
+            </div>
+            <div id="dialogue-l6">
+                <!-- JS will populate this -->
+            </div>
+        </div>
+    </div>
+
+    <!-- === LESSON 7 === -->
+    <div id="lesson7" class="page-section">
+        <h2 class="section-title">บทที่ 7: 生日快乐 (สุขสันต์วันเกิด)</h2>
+        
+        <h3>คำศัพท์น่ารู้ (生词)</h3>
+        <div class="vocab-grid" id="vocab-l7"></div>
+
+        <h3>บทสนทนา (会话)</h3>
+        <div class="dialogue-box">
+            <div class="dialogue-header">
+                <span><strong>สถานการณ์:</strong> เพื่อนๆ คุยกันเรื่องของขวัญวันเกิด</span>
+                <button class="play-all-btn" onclick="playDialogue('dialogue-l7')">
+                    <i data-lucide="volume-2" width="18"></i> ฟังบทสนทนา
+                </button>
+            </div>
+            <div id="dialogue-l7"></div>
+        </div>
+    </div>
+
+    <!-- === LESSON 8 === -->
+    <div id="lesson8" class="page-section">
+        <h2 class="section-title">บทที่ 8: 下雪了 (หิมะตกแล้ว)</h2>
+        
+        <h3>คำศัพท์น่ารู้ (生词)</h3>
+        <div class="vocab-grid" id="vocab-l8"></div>
+
+        <h3>บทสนทนา (会话)</h3>
+        <div class="dialogue-box">
+            <div class="dialogue-header">
+                <span><strong>สถานการณ์:</strong> คุยเรื่องสภาพอากาศและการออกไปข้างนอก</span>
+                <button class="play-all-btn" onclick="playDialogue('dialogue-l8')">
+                    <i data-lucide="volume-2" width="18"></i> ฟังบทสนทนา
+                </button>
+            </div>
+            <div id="dialogue-l8"></div>
+        </div>
+    </div>
+
+    <!-- === QUIZ === -->
+    <div id="quiz" class="page-section">
+        <h2 class="section-title" style="text-align: center;">แบบทดสอบวัดระดับ (20 ข้อ)</h2>
+        <div class="quiz-container">
+            <div id="quiz-list">
+                <!-- Generated by JS -->
+            </div>
+            
+            <button class="btn-check" onclick="checkAnswers()" id="btn-check-answers">ตรวจคำตอบ</button>
+
+            <!-- Submission Form (Hidden until checked) -->
+            <div class="submission-box" id="submit-box">
+                <h3 style="margin-top:0; color:var(--primary);">🎉 ยอดเยี่ยม! บันทึกคะแนนของคุณ</h3>
+                <h2 id="final-score-display" style="text-align:center; font-size: 2.5rem; margin: 10px 0; color: var(--accent);"></h2>
+                
+                <div class="form-group">
+                    <input type="text" id="stdName" placeholder="ชื่อ-นามสกุล (ภาษาไทย)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="stdClass" placeholder="ชั้น (เช่น ม.4/1)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="stdNo" placeholder="เลขที่" required>
+                </div>
+                <button class="btn-submit" onclick="submitToSheet()">บันทึกข้อมูลลง Google Sheet</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <h4>ครูกีรติ ประสพพรรังสี - กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ</h4>
+    <p>ห้องเรียนภาษาจีน | โรงเรียนวังน้ำเย็นวิทยาคม</p>
+</footer>
+
+<script>
+    // Initialize Icons
+    lucide.createIcons();
+
+    // --- DATA: Vocabulary & Dialogues ---
+    const lessonData = {
+        lesson6: {
+            vocab: [
+                { cn: "帮", py: "bāng", th: "ช่วย" },
+                { cn: "穿", py: "chuān", th: "สวมใส่" },
+                { cn: "衣服", py: "yīfu", th: "เสื้อผ้า" },
+                { cn: "自己", py: "zìjǐ", th: "ตัวเอง" },
+                { cn: "能", py: "néng", th: "สามารถ/ได้" },
+                { cn: "当然", py: "dāngrán", th: "แน่นอน" },
+                { cn: "大", py: "dà", th: "ใหญ่" },
+                { cn: "小", py: "xiǎo", th: "เล็ก" }
+            ],
+            dialogue: [
+                { role: "A", cn: "我帮你穿衣服，好不好？", py: "Wǒ bāng nǐ chuān yīfu, hǎo bu hǎo?", th: "แม่ช่วยลูกใส่เสื้อผ้า ดีไหม?" },
+                { role: "B", cn: "不，我能自己穿。", py: "Bù, wǒ néng zìjǐ chuān.", th: "ไม่ครับ ผมใส่เองได้" },
+                { role: "A", cn: "这件衣服太大了。", py: "Zhè jiàn yīfu tài dà le.", th: "เสื้อตัวนี้ใหญ่เกินไปแล้ว" },
+                { role: "B", cn: "哪怕大一点也没关系。", py: "Nǎpà dà yīdiǎn yě méiguānxi.", th: "ถึงจะใหญ่ไปหน่อยก็ไม่เป็นไรครับ" }
+            ]
+        },
+        lesson7: {
+            vocab: [
+                { cn: "生日", py: "shēngrì", th: "วันเกิด" },
+                { cn: "快乐", py: "kuàilè", th: "มีความสุข" },
+                { cn: "送", py: "sòng", th: "มอบให้/ส่ง" },
+                { cn: "礼物", py: "lǐwù", th: "ของขวัญ" },
+                { cn: "但是", py: "dànshì", th: "แต่ว่า" },
+                { cn: "蛋糕", py: "dàngāo", th: "เค้ก" },
+                { cn: "个", py: "gè", th: "อัน/ชิ้น (ลักษณนาม)" },
+                { cn: "朋友", py: "péngyou", th: "เพื่อน" }
+            ],
+            dialogue: [
+                { role: "A", cn: "祝你生日快乐！这是我送给你的礼物。", py: "Zhù nǐ shēngrì kuàilè! Zhè shì wǒ sòng gěi nǐ de lǐwù.", th: "สุขสันต์วันเกิด! นี่คือของขวัญที่ฉันให้เธอ" },
+                { role: "B", cn: "谢谢！是什么礼物？", py: "Xièxie! Shì shénme lǐwù?", th: "ขอบคุณนะ! เป็นของขวัญอะไรเหรอ?" },
+                { role: "A", cn: "是一本书。我还想送你一个蛋糕。", py: "Shì yī běn shū. Wǒ hái xiǎng sòng nǐ yī gè dàngāo.", th: "เป็นหนังสือเล่มหนึ่ง ฉันยังอยากจะให้เค้กเธออีกก้อนด้วย" },
+                { role: "B", cn: "太谢谢你了！", py: "Tài xièxie nǐ le!", th: "ขอบคุณเธอมากๆ เลย!" }
+            ]
+        },
+        lesson8: {
+            vocab: [
+                { cn: "下雪", py: "xiàxuě", th: "หิมะตก" },
+                { cn: "外面", py: "wàimiàn", th: "ข้างนอก" },
+                { cn: "冷", py: "lěng", th: "หนาว" },
+                { cn: "别", py: "bié", th: "อย่า" },
+                { cn: "跑步", py: "pǎobù", th: "วิ่ง" },
+                { cn: "觉得", py: "juéde", th: "รู้สึกว่า" },
+                { cn: "休息", py: "xiūxi", th: "พักผ่อน" },
+                { cn: "真", py: "zhēn", th: "จริง/จริงๆ" }
+            ],
+            dialogue: [
+                { role: "A", cn: "今天天气真冷。", py: "Jīntiān tiānqì zhēn lěng.", th: "วันนี้อากาศหนาวจริงๆ" },
+                { role: "B", cn: "是啊，外面下雪了。", py: "Shì a, wàimiàn xiàxuě le.", th: "ใช่แล้ว ข้างนอกหิมะตกแล้ว" },
+                { role: "A", cn: "你别出去跑步了。", py: "Nǐ bié chūqù pǎobù le.", th: "เธออย่าออกไปวิ่งเลย" },
+                { role: "B", cn: "好的，我在家休息吧。", py: "Hǎo de, wǒ zài jiā xiūxi ba.", th: "โอเค ฉันพักผ่อนอยู่บ้านแล้วกัน" }
+            ]
+        }
+    };
+
+    // --- DATA: Quiz Questions (20 items) ---
+    const quizData = [
+        // Easy
+        { q: "1. 衣服 (yīfu) แปลว่าอะไร?", opts: ["เสื้อผ้า", "รองเท้า", "หมวก"], ans: 0 },
+        { q: "2. 鞋 (xié) คือรูปภาพใด?", opts: ["รองเท้า", "ถุงเท้า", "เสื้อ"], ans: 0 },
+        { q: "3. 生日 (shēngrì) แปลว่า 'วันปีใหม่' ใช่หรือไม่?", opts: ["ถูก", "ผิด"], ans: 1 },
+        { q: "4. 蛋糕 (dàngão) คืออะไร?", opts: ["ก๋วยเตี๋ยว", "เค้ก", "ซาลาเปา"], ans: 1 },
+        { q: "5. 下雪 (xiàxuě) แปลว่าอะไร?", opts: ["ฝนตก", "แดดออก", "หิมะตก"], ans: 2 },
+        { q: "6. 外面 (wàimiàn) แปลว่า 'ด้านใน' ใช่หรือไม่?", opts: ["ถูก", "ผิด"], ans: 1 },
+        { q: "7. คำว่า 'ช่วย' ในภาษาจีนคือ?", opts: ["帮 (bāng)", "看 (kàn)", "做 (zuò)"], ans: 0 },
+        // Medium
+        { q: "8. เติมคำ: 我 ___ 自己穿衣服。", opts: ["在", "能", "是"], ans: 1 },
+        { q: "9. เติมคำ: 我们 ___ 妈妈做一个蛋糕吧。", opts: ["给", "和", "去"], ans: 0 },
+        { q: "10. '别出去跑步了' แปลว่า 'ออกไปวิ่งกันเถอะ' ใช่หรือไม่?", opts: ["ถูก", "ผิด"], ans: 1 },
+        { q: "11. A: 你会做蛋糕吗？ B: 我不会做，___ 我会画蛋糕。", opts: ["因为", "所以", "但是"], ans: 2 },
+        { q: "12. คำลักษณนามของ 'เค้ก' (蛋糕) คือ?", opts: ["个 (gè)", "本 (běn)", "只 (zhī)"], ans: 0 },
+        { q: "13. เรียงประโยคให้ถูกต้อง: (A) 外面很冷吧？ (B) 冷很外面吧？", opts: ["A", "B"], ans: 0 },
+        { q: "14. 'Happy Birthday' ภาษาจีนพูดว่า?", opts: ["新年快乐", "生日快乐", "天天快乐"], ans: 1 },
+        // Hard
+        { q: "15. (บท 6) ทำไมพี่สาวถึงไม่ให้น้องสาวยืมรองเท้า?", opts: ["รองเท้าเก่า", "น้องใส่ไม่เป็น", "เท้าพี่ใหญ่ เท้าน้องเล็ก"], ans: 2 },
+        { q: "16. (บท 7) ของขวัญที่ลูกๆ ให้แม่ในบทเรียนคืออะไร?", opts: ["เงิน", "เค้กที่วาดเอง", "ดอกไม้"], ans: 1 },
+        { q: "17. (บท 8) ในบทสนทนา อากาศข้างนอกเป็นอย่างไร?", opts: ["下雪了 (หิมะตก)", "下雨了 (ฝนตก)", "刮风了 (ลมแรง)"], ans: 0 },
+        { q: "18. (บท 8) พี่สาวไม่อยากออกไปวิ่งเพราะฝนตก ใช่หรือไม่?", opts: ["ถูก (ใช่)", "ผิด (ไม่ใช่)"], ans: 1 },
+        { q: "19. หากเพื่อนอาสาช่วย '我帮你' แต่คุณทำเองได้ ควรตอบว่า?", opts: ["好，谢谢", "不，我能自己做", "我不喜欢"], ans: 1 },
+        { q: "20. '12 นักษัตร' ภาษาจีนเรียกว่า?", opts: ["十二生肖", "十二星座", "十二个月"], ans: 0 }
+    ];
+
+    // --- FUNCTIONS ---
+
+    function showPage(pageId) {
+        // Handle Nav Buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+
+        // Handle Sections
+        document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        
+        // Stop any playing audio
+        window.speechSynthesis.cancel();
+    }
+
+    // Helper: Find a female Chinese voice
+    function getFemaleChineseVoice() {
+        const voices = window.speechSynthesis.getVoices();
+        // Look for voices that are Chinese AND (contain 'female', 'google', or 'lili'/'huihui' etc common names)
+        // Avoiding 'male' explicitly if possible, though 'Google 汉语' is female.
+        return voices.find(v => 
+            v.lang.includes('zh') && 
+            (v.name.toLowerCase().includes('female') || 
+             v.name.includes('Google') || 
+             v.name.includes('Lili') ||
+             v.name.includes('Yaoyao'))
+        ) || voices.find(v => v.lang.includes('zh')); // Fallback to any Chinese voice
+    }
+
+    // TTS Logic (Text to Speech) - Single Word
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        
+        const zhVoice = getFemaleChineseVoice();
+        
+        if (zhVoice) utterance.voice = zhVoice;
+        utterance.lang = 'zh-CN';
+        utterance.rate = 0.9; 
+        utterance.pitch = 1.0;
+        
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // Play Dialogue (Sequence) with Voice Variation
+    function playDialogue(containerId) {
+        window.speechSynthesis.cancel();
+        const lines = document.getElementById(containerId).querySelectorAll('.msg-cn');
+        let i = 0;
+
+        const zhVoice = getFemaleChineseVoice();
+
+        function speakNext() {
+            if (i >= lines.length) return;
+            const text = lines[i].innerText;
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (zhVoice) utterance.voice = zhVoice;
+            utterance.lang = 'zh-CN';
+            utterance.rate = 0.9;
+
+            // Variation logic: Even index (A) = Normal, Odd index (B) = Higher Pitch
+            if (i % 2 === 0) {
+                utterance.pitch = 1.0; // Normal Female
+            } else {
+                utterance.pitch = 1.3; // Higher/Younger Female to distinguish
+            }
+
+            utterance.onend = function() {
+                i++;
+                setTimeout(speakNext, 500); 
+            };
+            
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        speakNext();
+    }
+
+    // Render Content
+    function renderContent() {
+        // Render Vocab & Dialogue for L6, L7, L8
+        ['lesson6', 'lesson7', 'lesson8'].forEach((key, idx) => {
+            const data = lessonData[key];
+            const suffix = idx === 0 ? 'l6' : idx === 1 ? 'l7' : 'l8';
+
+            // Vocab
+            const vocabContainer = document.getElementById(`vocab-${suffix}`);
+            data.vocab.forEach(v => {
+                vocabContainer.innerHTML += `
+                    <div class="vocab-card">
+                        <span class="cn-large">${v.cn}</span>
+                        <span class="pinyin">${v.py}</span>
+                        <span class="meaning">${v.th}</span>
+                        <button class="sound-btn" onclick="speak('${v.cn}')">
+                            <i data-lucide="volume-2" width="20"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            // Dialogue
+            const diaContainer = document.getElementById(`dialogue-${suffix}`);
+            data.dialogue.forEach((d, i) => {
+                const side = i % 2 === 0 ? 'left' : 'right';
+                const avatar = i % 2 === 0 ? 'A' : 'B';
+                diaContainer.innerHTML += `
+                    <div class="chat-bubble ${side}">
+                        <div class="avatar">${avatar}</div>
+                        <div class="message">
+                            <span class="msg-cn">${d.cn}</span>
+                            <span class="msg-pinyin">${d.py}</span>
+                            <span class="msg-th">${d.th}</span>
+                            <button onclick="speak('${d.cn}')" style="background:none; border:none; color:var(--primary); cursor:pointer; margin-top:5px; font-size:0.8rem;">
+                                <i data-lucide="volume-2" width="14"></i> ฟัง
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+        
+        // Re-init icons for dynamic content
+        lucide.createIcons();
+    }
+
+    // Render Quiz
+    function renderQuiz() {
+        const quizList = document.getElementById('quiz-list');
+        quizData.forEach((item, index) => {
+            let html = `<div class="question-item">
+                <div class="q-text">${item.q}</div>
+                <div class="q-options">`;
+            item.opts.forEach((opt, i) => {
+                html += `<label><input type="radio" name="q${index}" value="${i}"> <span>${opt}</span></label>`;
+            });
+            html += `</div></div>`;
+            quizList.innerHTML += html;
+        });
+    }
+
+    let finalScore = 0;
+
+    function checkAnswers() {
+        let score = 0;
+        let allAnswered = true;
+        
+        quizData.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (!selected) {
+                allAnswered = false;
+            } else if (parseInt(selected.value) === item.ans) {
+                score++;
+            }
+        });
+
+        if (!allAnswered) {
+            alert("กรุณาทำแบบทดสอบให้ครบทุกข้อก่อนส่ง");
+            return;
+        }
+
+        finalScore = score;
+        document.getElementById('final-score-display').innerText = `${score} / 20 คะแนน`;
+        document.getElementById('btn-check-answers').style.display = 'none';
+        document.getElementById('submit-box').style.display = 'block';
+        
+        // Scroll to result
+        document.getElementById('submit-box').scrollIntoView({behavior: 'smooth'});
+
+        // Lock inputs
+        document.querySelectorAll('input[type="radio"]').forEach(inp => inp.disabled = true);
+    }
+
+    function submitToSheet() {
+        const name = document.getElementById('stdName').value;
+        const cls = document.getElementById('stdClass').value;
+        const no = document.getElementById('stdNo').value;
+
+        if (!name || !cls || !no) {
+            alert("กรุณากรอกข้อมูล ชื่อ ชั้น เลขที่ ให้ครบถ้วน");
+            return;
+        }
+
+        const btn = document.querySelector('.btn-submit');
+        btn.innerText = "กำลังส่งข้อมูล...";
+        btn.disabled = true;
+
+        // --- REPLACE WITH YOUR WEB APP URL ---
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwzNLUxrndjvX1ntzTT3RTkNf3aTNLlbGHbx1vhVRPX9JRIlcfcsudNSbDhJ8N521eXbA/exec';
+
+        fetch(scriptURL, {
+            method: 'POST',
+            body: JSON.stringify({ name: name, class: cls, no: no, score: finalScore }),
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(() => {
+            alert("✅ บันทึกคะแนนสำเร็จ!");
+            btn.innerText = "บันทึกเรียบร้อยแล้ว";
+            btn.style.backgroundColor = "#48BB78"; // Green success
+            btn.style.color = "white";
+        })
+        .catch(error => {
+            console.error('Error!', error.message);
+            alert("❌ เกิดข้อผิดพลาดในการเชื่อมต่อ โปรดแจ้งครูผู้สอน");
+            btn.innerText = "ส่งคะแนนอีกครั้ง";
+            btn.disabled = false;
+        });
+    }
+
+    // Init
+    window.onload = function() {
+        renderContent();
+        renderQuiz();
+        // Pre-load voices
+        window.speechSynthesis.getVoices();
+        // Fallback for voice loading delay
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+    };
+
+</script>
+
+</body>
+</html>
